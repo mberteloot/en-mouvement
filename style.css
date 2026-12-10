@@ -406,16 +406,3 @@ textarea[readonly] { background: var(--papier-2); }
   .cm-lien { stroke-dashoffset: 0; }
 }
 
-/* ------------------------------------------------------------------ impression : seulement le rappel */
-@media print {
-  @page { margin: 12mm; }
-  body { background: #fff; }
-  .barre, .pied, .toast, .carnet, .etape:not(.recap), .imprime-cache, .vers-suite { display: none !important; }
-  .etape.recap { border: 0; box-shadow: none; margin: 0; padding: 0; animation: none; }
-  .imprime-seul { display: block; font-weight: 600; }
-  .cm-lien { stroke-dashoffset: 0 !important; animation: none !important; }
-  .cm-branche, .cm-feuille, .decouverte { animation: none !important; }
-  .carte-mentale.revision .cm-feuille, .carte-mentale.revision text { filter: none !important; }
-  .decouverte { break-inside: avoid; box-shadow: none; }
-  .liste-dec { grid-template-columns: 1fr 1fr; }
-}

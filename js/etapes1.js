@@ -95,6 +95,8 @@
     });
     $('#btn-reprendre').addEventListener('click', M.ouvrirFichier);
     $('#btn-sauver-pied').addEventListener('click', M.telecharger);
+    $('#btn-pdf-pied').addEventListener('click', function () { M.traceEcrite(false); });
+    $('#btn-pdf16-pied').addEventListener('click', function () { M.traceEcrite(true); });
   });
 
   // ==================================================================== ÉTAPE 1 : ça bouge ?

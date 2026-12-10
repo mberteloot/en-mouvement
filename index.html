@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Overpass:wght@600;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="trace.css">
 </head>
 <body>
   <header class="barre">
@@ -241,8 +242,9 @@
       <div class="avant-apres" id="e9-avant"></div>
       <div class="rangee imprime-cache">
         <button class="btn" id="e9-cacher" type="button">Cacher la carte pour réviser</button>
-        <button class="btn" id="e9-imprimer" type="button">Imprimer</button>
-        <button class="btn btn-plein" id="e9-sauver" type="button">Télécharger ma sauvegarde</button>
+        <button class="btn btn-plein" id="e9-pdf" type="button">Ma trace écrite (PDF)</button>
+        <button class="btn" id="e9-pdf16" type="button">Trace écrite en police 16 (PDF)</button>
+        <button class="btn" id="e9-sauver" type="button">Télécharger ma sauvegarde</button>
       </div>
     </section>
   </main>
@@ -254,8 +256,10 @@
 
   <footer class="pied">
     Technologie et sciences 5e · Ce site n'envoie rien sur Internet&nbsp;: ton travail reste dans ce navigateur et dans les fichiers que tu télécharges.
-    <button class="lien" id="btn-sauver-pied" type="button">Télécharger ma sauvegarde</button>
+    <span class="pied-liens">Télécharger : <button class="lien" id="btn-pdf-pied" type="button">ma trace écrite (PDF)</button> · <button class="lien" id="btn-pdf16-pied" type="button">la version police 16</button> · <button class="lien" id="btn-sauver-pied" type="button">ma sauvegarde</button></span>
   </footer>
+
+  <article class="trace" id="trace-ecrite" aria-hidden="true"></article>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <input type="file" id="fichier" accept=".json,application/json" hidden>
@@ -264,5 +268,6 @@
   <script src="js/dessins.js"></script>
   <script src="js/etapes1.js"></script>
   <script src="js/etapes2.js"></script>
+  <script src="js/trace.js"></script>
 </body>
 </html>

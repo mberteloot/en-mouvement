@@ -1,0 +1,91 @@
+/* Trace écrite imprimée en PDF (js/trace.js). À l'écran elle reste cachée ; à l'impression,
+   seule elle apparaît. Version standard 11 pt, version adaptée (.adapte) en police 16 pt. */
+.trace { display: none; }
+.pied-liens { display: block; margin-top: .4rem; }
+
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  html, body { background: #fff !important; }
+  body > *:not(.trace) { display: none !important; }
+  .trace { display: block; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+
+  .trace {
+    font-family: Lexend, system-ui, sans-serif;
+    font-size: 10.5pt; line-height: 1.45; color: #1f2433;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .trace h1, .trace h2 { font-family: Overpass, Lexend, sans-serif; margin: 0; line-height: 1.15; }
+  .trace p { margin: .35em 0; }
+  .tr-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 1em; border-bottom: 3px solid #1b1c22; padding-bottom: .5em; margin-bottom: .8em; }
+  .tr-tete h1 { font-size: 20pt; font-weight: 900; }
+  .tr-sur { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .1em; color: #c4472b; margin: 0 0 .2em; }
+  .tr-eleve { text-align: right; margin: 0; font-size: 10pt; }
+  .tr-problematique { border-left: 5px solid #d9553a; background: #f6efe4; padding: .5em .8em; margin: 0 0 .9em; }
+  .tr-avert { border: 1.5px dashed #b58a1b; padding: .4em .7em; color: #6b5310; }
+
+  .tr-section { margin: 0 0 1em; }
+  .tr-section h2 { font-size: 13.5pt; font-weight: 800; display: flex; align-items: center; gap: .5em; margin: .2em 0 .45em; break-after: avoid; }
+  .tr-num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 5px; background: #1b1c22; color: #fff; font-size: .85em; flex: none; }
+  .tr-retenir { border: 1.6px solid #1b1c22; border-left: 6px solid #d9553a; border-radius: 4px 10px 10px 4px; padding: .45em .8em; margin: .55em 0; break-inside: avoid; }
+  .tr-retenir-titre { font-weight: 700; color: #c4472b; font-size: .92em; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .2em !important; }
+  .tr-ex { color: #4a4f5e; }
+  .tr-moi { background: #fff7dc; border-left: 5px solid #e2b33a; padding: .35em .7em; }
+  .tr-calcul { font-size: 1.05em; }
+  .tr-liste { margin: .3em 0 .5em; padding-left: 1.3em; }
+  .tr-liste li { margin: .15em 0; }
+  .tr-frise { font-size: .92em; color: #4a4f5e; }
+
+  .tr-table { border-collapse: collapse; width: 100%; margin: .5em 0; break-inside: avoid; }
+  .tr-table th, .tr-table td { border: 1px solid #b9b2a4; padding: .3em .5em; text-align: left; vertical-align: top; }
+  .tr-table thead th { background: #efe7d9; font-weight: 600; }
+  .tr-table tbody th { font-weight: 500; background: #faf6ef; }
+  .tr-mesures th, .tr-mesures td { text-align: center; }
+
+  .tr-schema { width: 72mm; height: auto; display: block; margin: .3em 0; }
+  .tr-schema .s-trait { fill: none; stroke: #d9553a; stroke-width: 3; stroke-linecap: round; }
+  .tr-schema .s-point { fill: #d9553a; }
+  .tr-schema text { font: 500 11px Lexend, sans-serif; fill: #4a4f5e; }
+
+  .tr-photo { position: relative; width: 150mm; break-inside: avoid; }
+  .tr-photo img { display: block; width: 100%; height: auto; }
+  .tr-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tr-pt { fill: #e4572e; stroke: #fff; stroke-width: 1.5; }
+  .tr-pt-num { fill: #fff; font: 700 14px Lexend, sans-serif; text-anchor: middle; paint-order: stroke; stroke: #111; stroke-width: 3px; }
+  .tr-legende { font-size: .85em; color: #4a4f5e; }
+  .tr-garde { break-inside: avoid; }
+  .tr-graphe { width: 140mm; height: auto; display: block; font-family: Lexend, sans-serif; }
+
+  .tr-carte { break-inside: avoid; border: 1px solid #d6cfc2; border-radius: 8px; padding: 2mm; }
+  .tr-carte .cm { width: 100%; height: auto; }
+  .tr-carte .cm-lien { stroke-dashoffset: 0 !important; }
+  .tr-carte .cm-branche, .tr-carte .cm-feuille { opacity: 1 !important; filter: none !important; }
+  .tr-pied { margin-top: 1.2em; padding-top: .4em; border-top: 1px solid #b9b2a4; font-size: 8.5pt; color: #6a6f7c; }
+
+  /* ---------------------------------------------------------- version adaptée : police 16 */
+  .trace.adapte { font-size: 16pt; line-height: 1.55; letter-spacing: .01em; }
+  .trace.adapte em, .trace.adapte i { font-style: normal; }
+  .trace.adapte p { margin: .5em 0; }
+  .trace.adapte .tr-tete { flex-direction: column; align-items: flex-start; }
+  .trace.adapte .tr-tete h1 { font-size: 22pt; }
+  .trace.adapte .tr-sur { font-size: 12pt; letter-spacing: .04em; }
+  .trace.adapte .tr-eleve { text-align: left; font-size: 16pt; }
+  .trace.adapte .tr-section { margin-bottom: 1.3em; }
+  .trace.adapte .tr-section h2 { font-size: 19pt; }
+  .trace.adapte .tr-retenir { border-width: 2.5px; border-left-width: 10px; padding: .6em .9em; }
+  .trace.adapte .tr-retenir-titre { font-size: 16pt; text-transform: none; letter-spacing: 0; }
+  .trace.adapte .tr-ex { color: #2b2f3a; }
+  .trace.adapte .tr-legende, .trace.adapte .tr-frise { font-size: 16pt; }
+  .trace.adapte .tr-pied { font-size: 12pt; }
+  .trace.adapte .tr-table th, .trace.adapte .tr-table td { padding: .45em .6em; }
+  .trace.adapte .tr-mesures { font-size: 16pt; }
+  .trace.adapte .tr-mesures th, .trace.adapte .tr-mesures td { padding: .4em .2em; }
+  .trace.adapte .tr-schema { width: 120mm; }
+  .trace.adapte .tr-schema text { font-size: 16px; }
+  .trace.adapte .tr-photo { width: 100%; }
+  .trace.adapte .tr-pt-num { font-size: 20px; }
+  .trace.adapte .tr-graphe { width: 100%; }
+  .trace.adapte .tr-liste li { margin: .3em 0; }
+  .tr-carte-liste, .tr-carte-liste ul { padding-left: 1.2em; margin: .2em 0; }
+  .tr-carte-liste li { margin: .25em 0; }
+}
