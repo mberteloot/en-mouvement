@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>En mouvement ! Trajectoire, vitesse et chronophotographie</title>
+  <meta name="description" content="Activité 5e : découvrir ce qu'est un mouvement, sa trajectoire, sa vitesse, et analyser une chronophotographie de 1880.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Overpass:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="logo" href="#e0" aria-label="Haut de la page">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="9" class="logo-fond"/>
+        <circle cx="10" cy="26" r="2.4" class="logo-p p1"/><circle cx="16" cy="24" r="2.4" class="logo-p p2"/>
+        <circle cx="23" cy="21" r="2.4" class="logo-p p3"/><circle cx="31" cy="16" r="2.4" class="logo-p p4"/>
+      </svg>
+      <span>En mouvement<b>&nbsp;!</b></span>
+    </a>
+    <ol class="piste" id="piste" aria-label="Étapes de l'activité"></ol>
+    <div class="barre-droite">
+      <span class="statut" id="statut"></span>
+      <button class="btn btn-carnet" id="btn-carnet" type="button" aria-controls="carnet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l3 3v15H6z M9 9h7 M9 13h7 M9 17h4"/></svg>
+        <span>Mes découvertes</span><b id="nb-decouvertes">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- =============================================================== ACCUEIL -->
+    <section class="etape accueil" id="e0" data-n="0">
+      <div class="accueil-grille">
+        <div>
+          <p class="surtitre">5e · Activité 7 · Les caractéristiques d'un mouvement</p>
+          <h1>Le coach a besoin de vos yeux.</h1>
+          <p class="chapo">La compétition sportive approche. Pour perfectionner la technique des athlètes, le coach veut comprendre <strong>comment ils bougent</strong>. Votre équipe va apprendre à décrire un mouvement, puis analyser l'une des toutes premières photographies du mouvement humain, prise dans les années 1880.</p>
+          <p class="problematique-mini">À la fin, vous saurez répondre à la question du coach&nbsp;: <em>comment la trajectoire et la vitesse modifient-elles la nature du mouvement d'un sportif&nbsp;?</em></p>
+        </div>
+        <div class="accueil-anim"><canvas id="cv-accueil" aria-label="Animation : une coureuse photographiée à intervalles réguliers"></canvas></div>
+      </div>
+      <form class="identite" id="identite" autocomplete="off">
+        <label>Prénom <input id="in-prenom" required maxlength="30"></label>
+        <label>Classe <input id="in-classe" required maxlength="6" placeholder="5A"></label>
+        <button class="btn btn-plein" type="submit">C'est parti</button>
+      </form>
+      <div class="reprise" id="reprise" hidden>
+        <p>Bon retour, <strong id="reprise-nom"></strong>. Ton travail est enregistré dans ce navigateur.</p>
+        <div class="rangee">
+          <a class="btn btn-plein" id="btn-continuer" href="#">Continuer</a>
+          <button class="btn" type="button" id="btn-pas-moi">Ce n'est pas moi</button>
+          <button class="btn" type="button" id="btn-reprendre">Reprendre une sauvegarde</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 1 -->
+    <section class="etape" id="e1" data-n="1" hidden>
+      <header class="etape-tete"><span class="num">1</span><div><p class="surtitre">Étape 1</p><h2>Ça bouge&nbsp;?</h2></div></header>
+      <p class="consigne">Le photographe du club a pris deux photos du stade, à <strong>2 secondes d'écart</strong>. Repère les différences&nbsp;: clique sur la photo 2 sur <strong>tout ce qui a changé de place</strong>.</p>
+      <div class="duo">
+        <figure class="photo-cadre"><canvas id="cv-stade1" aria-label="Photo 1 du stade"></canvas><figcaption>Photo 1 · 10 h 32 min 00 s</figcaption></figure>
+        <figure class="photo-cadre cliquable"><canvas id="cv-stade2" aria-label="Photo 2 du stade, cliquable"></canvas><figcaption>Photo 2 · 10 h 32 min 02 s</figcaption></figure>
+      </div>
+      <div class="rangee">
+        <span class="compteur" id="e1-compteur">0 objet sélectionné</span>
+        <button class="btn btn-plein" id="e1-verifier" type="button">Vérifier</button>
+        <button class="btn" id="e1-rejouer" type="button" hidden>Voir les 2 secondes</button>
+      </div>
+      <div class="retour" id="e1-retour" role="status"></div>
+      <div class="suite" id="e1-suite" hidden>
+        <label class="libre">Avec tes mots&nbsp;: qu'est-ce qu'un mouvement&nbsp;? Donne un exemple tiré de ta vie.
+          <textarea id="e1-def" rows="3" maxlength="400" placeholder="Un objet est en mouvement quand…"></textarea>
+        </label>
+        <button class="btn btn-plein" id="e1-valider-def" type="button">Comparer avec la définition</button>
+      </div>
+      <div class="decouverte-zone" id="e1-dec"></div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 2 -->
+    <section class="etape" id="e2" data-n="2" hidden>
+      <header class="etape-tete"><span class="num">2</span><div><p class="surtitre">Étape 2</p><h2>Tout dépend d'où l'on regarde</h2></div></header>
+      <p class="consigne">Dans un train qui roule, un garçon debout lâche une balle. Regarde la scène depuis deux places différentes, puis dis ce qui est <strong>immobile</strong> et ce qui est <strong>en mouvement</strong> pour chaque observateur.</p>
+      <div class="vue-choix" role="tablist">
+        <button class="onglet actif" type="button" data-cas="1" role="tab">Cas 1 · Assis dans le train, face au garçon</button>
+        <button class="onglet" type="button" data-cas="2" role="tab">Cas 2 · Assis dans l'herbe, au bord de la voie</button>
+      </div>
+      <figure class="scene-cadre"><canvas id="cv-train" aria-label="Animation du train et de la balle"></canvas></figure>
+      <div class="rangee commandes">
+        <button class="btn btn-plein" id="e2-lacher" type="button">Lâcher la balle</button>
+        <label class="bascule"><input type="checkbox" id="e2-ralenti" checked> Ralenti</label>
+        <label class="bascule"><input type="checkbox" id="e2-trace"> Positions de la balle</label>
+      </div>
+      <div class="tableaux-train">
+        <div class="tab-cas" id="e2-tab1"></div>
+        <div class="tab-cas" id="e2-tab2"></div>
+      </div>
+      <div class="decouverte-zone" id="e2-dec"></div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 3 -->
+    <section class="etape" id="e3" data-n="3" hidden>
+      <header class="etape-tete"><span class="num">3</span><div><p class="surtitre">Étape 3</p><h2>Le chemin suivi&nbsp;: la trajectoire</h2></div></header>
+      <p class="consigne">Deux skieuses partent du même drapeau et arrivent au même chalet. Lance la descente et observe les traces dans la neige.</p>
+      <figure class="scene-cadre neige"><canvas id="cv-ski" aria-label="Deux skieuses descendent une pente"></canvas></figure>
+      <div class="rangee"><button class="btn btn-plein" id="e3-lancer" type="button">Lancer la descente</button></div>
+      <div id="e3-q1"></div>
+      <div class="suite" id="e3-types" hidden>
+        <p class="consigne">Une trajectoire a une forme. Les trois animations ci-dessous montrent les trois grandes familles. Clique sur un nom, puis sur l'animation qui lui correspond.</p>
+        <div class="etiquettes" id="e3-etiquettes">
+          <button type="button" class="etiquette" data-nom="rectiligne">rectiligne</button>
+          <button type="button" class="etiquette" data-nom="circulaire">circulaire</button>
+          <button type="button" class="etiquette" data-nom="curviligne">curviligne</button>
+        </div>
+        <div class="trio" id="e3-trio">
+          <figure class="mini" data-bon="rectiligne"><canvas aria-label="Palet de hockey sur la glace"></canvas><figcaption><span class="mini-objet">Un palet sur la glace</span><span class="mini-nom">?</span></figcaption></figure>
+          <figure class="mini" data-bon="circulaire"><canvas aria-label="Marteau vu de dessus"></canvas><figcaption><span class="mini-objet">La tête du marteau, vue de dessus</span><span class="mini-nom">?</span></figcaption></figure>
+          <figure class="mini" data-bon="curviligne"><canvas aria-label="Lancer franc au basket"></canvas><figcaption><span class="mini-objet">Un lancer franc</span><span class="mini-nom">?</span></figcaption></figure>
+        </div>
+        <div class="retour" id="e3-retour" role="status"></div>
+      </div>
+      <div class="decouverte-zone" id="e3-dec"></div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 4 -->
+    <section class="etape" id="e4" data-n="4" hidden>
+      <header class="etape-tete"><span class="num">4</span><div><p class="surtitre">Étape 4</p><h2>Le coach trie les trajectoires</h2></div></header>
+      <p class="consigne">Le coach a filmé dix situations. Observe le point qui laisse sa trace, puis donne le nom de chaque trajectoire. Attention&nbsp;: une trajectoire se décrit toujours <strong>par rapport à un observateur</strong>, ici le sol ou le bord du bassin.</p>
+      <div class="grille-cartes" id="e4-cartes"></div>
+      <p class="compteur centre" id="e4-compteur"></p>
+      <div class="decouverte-zone" id="e4-dec"></div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 5 -->
+    <section class="etape" id="e5" data-n="5" hidden>
+      <header class="etape-tete"><span class="num">5</span><div><p class="surtitre">Étape 5</p><h2>Plus vite&nbsp;!</h2></div></header>
+      <p class="consigne">Ama court à <strong>10 m/s</strong>, Bilal à <strong>9,8 m/s</strong>. Ils sont déjà lancés et franchissent ensemble la ligne de départ du 100 m. Lance la course.</p>
+      <figure class="scene-cadre piste-cadre"><canvas id="cv-course" aria-label="Course de 100 mètres vue de dessus"></canvas></figure>
+      <div class="rangee commandes">
+        <button class="btn btn-plein" id="e5-lancer" type="button">Lancer la course</button>
+        <span class="chrono" id="e5-chrono">0,00 s</span>
+      </div>
+      <div id="e5-questions"></div>
+      <div class="decouverte-zone" id="e5-dec"></div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 6 -->
+    <section class="etape" id="e6" data-n="6" hidden>
+      <header class="etape-tete"><span class="num">6</span><div><p class="surtitre">Étape 6</p><h2>Une photo de 1880 très spéciale</h2></div></header>
+      <p class="consigne">Voici une photographie prise à Paris dans les années 1880 par le physiologiste Étienne-Jules Marey. Combien de fois vois-tu le même homme&nbsp;?</p>
+      <figure class="marey-cadre"><img src="img/marey-coureur-1880.png" alt="Chronophotographie d'un homme vêtu de blanc qui marche puis court devant un fond noir" width="600" height="344"><figcaption>Étienne-Jules Marey, chronophotographie d'un coureur, années 1880. Image : universcience.</figcaption></figure>
+      <div id="e6-q1"></div>
+      <div class="suite" id="e6-appareil" hidden>
+        <h3 class="sous-titre">Comment a-t-il fait&nbsp;? L'appareil de Marey</h3>
+        <div class="fiche-appareil">
+          <p>En 1882, Marey présente à l'Académie des sciences son <strong>chronophotographe à plaque fixe</strong>. À cette époque, une photo se fait sur une <strong>plaque de verre</strong> recouverte d'un produit sensible à la lumière. Les nouvelles plaques «&nbsp;sèches&nbsp;» réagissent assez vite pour figer un coureur.</p>
+          <p>L'astuce de Marey&nbsp;: <strong>une seule plaque</strong>, qui ne bouge pas, et devant l'objectif un <strong>disque percé d'une fente</strong> qui tourne. À chaque passage de la fente, la lumière entre un très court instant et une nouvelle image du coureur s'ajoute sur la même plaque.</p>
+        </div>
+        <p class="consigne">À toi de manipuler l'appareil. Change la vitesse du disque et la couleur du fond, puis prends des chronophotographies.</p>
+        <figure class="scene-cadre labo"><canvas id="cv-appareil" aria-label="Simulateur du chronophotographe de Marey"></canvas></figure>
+        <div class="rangee commandes">
+          <button class="btn btn-plein" id="e6-prendre" type="button">Prendre la chronophotographie</button>
+          <label class="choix-ligne">Disque <select id="e6-tours"><option value="1">1 tour par seconde</option><option value="2" selected>2 tours par seconde</option><option value="4">4 tours par seconde</option></select></label>
+          <label class="choix-ligne">Fond <select id="e6-fond"><option value="noir" selected>hangar noir</option><option value="clair">mur clair</option></select></label>
+        </div>
+        <div id="e6-q2"></div>
+        <ol class="frise" id="e6-frise" hidden>
+          <li><b>1878</b>Eadweard Muybridge photographie un cheval au galop avec une rangée d'appareils déclenchés l'un après l'autre.</li>
+          <li><b>1882</b>Marey invente le chronophotographe à plaque fixe&nbsp;: toutes les images sur une seule plaque.</li>
+          <li><b>1888</b>Marey remplace la plaque par une bande de film qui défile.</li>
+          <li><b>1895</b>Les frères Lumière projettent leurs films&nbsp;: le cinéma est né.</li>
+        </ol>
+      </div>
+      <div class="decouverte-zone" id="e6-dec"></div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 7 -->
+    <section class="etape" id="e7" data-n="7" hidden>
+      <header class="etape-tete"><span class="num">7</span><div><p class="surtitre">Étape 7</p><h2>Au pointage&nbsp;!</h2></div></header>
+      <p class="consigne">Pour étudier le mouvement du coureur de Marey, il faut suivre <strong>un seul point de son corps</strong> d'une image à l'autre. Lequel choisir&nbsp;? Observe ce coureur&nbsp;: on a suivi son <strong>bassin</strong> (point) et son <strong>pied droit</strong> (croix), avec une image toutes les 0,1 s.</p>
+      <figure class="scene-cadre labo"><canvas id="cv-points" aria-label="Coureur avec le bassin et le pied marqués"></canvas></figure>
+      <div id="e7-q1"></div>
+      <div class="suite" id="e7-pointage" hidden>
+        <h3 class="sous-titre">Pointe le bassin sur les 9 images</h3>
+        <p class="consigne">Clique sur le <strong>centre du corps</strong> (le bassin) de chaque image, de la gauche vers la droite. Entre deux images, il s'est écoulé <strong>0,5 s</strong>.</p>
+        <div class="pointage-cadre" id="e7-cadre">
+          <img src="img/marey-coureur-1880.png" alt="Chronophotographie de Marey à pointer" width="600" height="344" draggable="false">
+          <svg class="calque" id="e7-calque" viewBox="0 0 600 344" aria-hidden="true"></svg>
+        </div>
+        <div class="rangee">
+          <span class="compteur" id="e7-compteur">Point 1 sur 9</span>
+          <button class="btn" id="e7-annuler" type="button">Annuler le dernier point</button>
+        </div>
+        <div class="retour" id="e7-retour" role="status"></div>
+      </div>
+      <div class="suite" id="e7-mesure" hidden>
+        <h3 class="sous-titre">Mesure avec la règle</h3>
+        <p class="consigne">Fais glisser la règle (souris ou doigt, flèches du clavier pour ajuster) et mesure la distance entre deux points qui se suivent. Écris tes mesures en centimètres, au millimètre près (par exemple 1,4).</p>
+        <div class="tableau-defile">
+          <table class="mesures" id="e7-table"></table>
+        </div>
+        <div class="rangee"><button class="btn btn-plein" id="e7-verifier" type="button">Vérifier mes mesures</button></div>
+        <div class="retour" id="e7-retour2" role="status"></div>
+      </div>
+      <div class="suite" id="e7-analyse" hidden>
+        <figure class="graphe-cadre"><svg id="e7-graphe" viewBox="0 0 640 260" role="img" aria-label="Distances entre deux positions successives"></svg><figcaption>Distance parcourue pendant chaque intervalle de 0,5 s</figcaption></figure>
+        <div id="e7-q2"></div>
+      </div>
+      <div class="decouverte-zone" id="e7-dec"></div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 8 -->
+    <section class="etape" id="e8" data-n="8" hidden>
+      <header class="etape-tete"><span class="num">8</span><div><p class="surtitre">Étape 8</p><h2>Le studio de chronophotographie</h2></div></header>
+      <p class="consigne">À toi de faire comme Marey. Choisis un athlète, prends sa chronophotographie (une image toutes les 0,5 s) et dis comment évolue sa vitesse.</p>
+      <div class="vue-choix" id="e8-onglets" role="tablist"></div>
+      <figure class="scene-cadre labo"><canvas id="cv-studio" aria-label="Studio de chronophotographie"></canvas></figure>
+      <div class="rangee commandes"><button class="btn btn-plein" id="e8-prendre" type="button">Prendre la chronophotographie</button></div>
+      <div id="e8-q"></div>
+      <div class="suite" id="e8-defi" hidden>
+        <h3 class="sous-titre">Le défi du coach&nbsp;: le nom complet du mouvement</h3>
+        <p class="consigne">Un mouvement se décrit avec <strong>sa trajectoire</strong> et <strong>l'évolution de sa vitesse</strong>. Sur chaque chronophotographie, les points sont pris à intervalles de temps égaux. Donne le nom complet de chaque mouvement.</p>
+        <div class="grille-defi" id="e8-defis"></div>
+        <div class="retour" id="e8-retour" role="status"></div>
+      </div>
+      <div class="decouverte-zone" id="e8-dec"></div>
+    </section>
+
+    <!-- =============================================================== ÉTAPE 9 -->
+    <section class="etape recap" id="e9" data-n="9" hidden>
+      <header class="etape-tete"><span class="num">9</span><div><p class="surtitre">Étape 9</p><h2>Ce que j'ai découvert</h2></div></header>
+      <p class="consigne imprime-cache">Voici toutes tes découvertes réunies. Relis-les à voix basse, puis cache la carte et essaie de la redire de mémoire.</p>
+      <p class="imprime-seul" id="e9-entete"></p>
+      <div class="carte-mentale" id="e9-carte"></div>
+      <div class="avant-apres" id="e9-avant"></div>
+      <div class="rangee imprime-cache">
+        <button class="btn" id="e9-cacher" type="button">Cacher la carte pour réviser</button>
+        <button class="btn" id="e9-imprimer" type="button">Imprimer</button>
+        <button class="btn btn-plein" id="e9-sauver" type="button">Télécharger ma sauvegarde</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="carnet" id="carnet" aria-label="Mes découvertes" hidden>
+    <div class="carnet-tete"><h2>Mes découvertes</h2><button class="btn btn-mini" id="carnet-fermer" type="button">Fermer</button></div>
+    <div class="carnet-liste" id="carnet-liste"></div>
+  </aside>
+
+  <footer class="pied">
+    Technologie et sciences 5e · Ce site n'envoie rien sur Internet&nbsp;: ton travail reste dans ce navigateur et dans les fichiers que tu télécharges.
+    <button class="lien" id="btn-sauver-pied" type="button">Télécharger ma sauvegarde</button>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="fichier" accept=".json,application/json" hidden>
+
+  <script src="js/base.js"></script>
+  <script src="js/dessins.js"></script>
+  <script src="js/etapes1.js"></script>
+  <script src="js/etapes2.js"></script>
+</body>
+</html>
