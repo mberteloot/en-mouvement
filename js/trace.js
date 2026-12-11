@@ -32,10 +32,10 @@
     return '<section class="tr-section"><h2><span class="tr-num">' + num + '</span>' + titre + '</h2>' + corps + '</section>';
   }
   function schemaTraj() {
-    return '<svg class="tr-schema" viewBox="0 0 300 70" aria-hidden="true">' +
-      '<path d="M15 36 H85" class="s-trait"/><text x="50" y="64" text-anchor="middle">rectiligne</text>' +
-      '<circle cx="150" cy="30" r="20" class="s-trait"/><text x="150" y="64" text-anchor="middle">circulaire</text>' +
-      '<path d="M215 46 C235 5, 255 56, 285 16" class="s-trait"/><text x="250" y="64" text-anchor="middle">curviligne</text></svg>';
+    return '<svg class="tr-schema" viewBox="0 0 300 84" aria-hidden="true">' +
+      '<path d="M15 36 H85" class="s-trait"/><text x="50" y="64" text-anchor="middle">mouvement</text><text x="50" y="80" text-anchor="middle">rectiligne</text>' +
+      '<circle cx="150" cy="30" r="20" class="s-trait"/><text x="150" y="64" text-anchor="middle">mouvement</text><text x="150" y="80" text-anchor="middle">circulaire</text>' +
+      '<path d="M215 46 C235 5, 255 56, 285 16" class="s-trait"/><text x="250" y="64" text-anchor="middle">mouvement</text><text x="250" y="80" text-anchor="middle">curviligne</text></svg>';
   }
   function schemaVit() {
     var l = function (y, xs) { return xs.map(function (x) { return '<circle cx="' + x + '" cy="' + y + '" r="4.5" class="s-point"/>'; }).join(''); };
@@ -71,8 +71,8 @@
   function carteEnListe() {
     return '<ul class="tr-carte-liste"><li><strong>Le mouvement</strong> : changement de position au cours du temps<ul>' +
       '<li><strong>Relatif</strong> : il dépend de l\'observateur (référentiel). Immobile pour l\'un, en mouvement pour l\'autre.</li>' +
-      '<li><strong>Trajectoire</strong> : ligne des positions successives<ul><li>rectiligne : ligne droite</li><li>circulaire : cercle</li><li>curviligne : courbe quelconque</li></ul></li>' +
-      '<li><strong>Vitesse</strong> : v = d / t (en m/s ou km/h)<ul><li>uniforme : vitesse constante</li><li>accéléré : vitesse qui augmente</li><li>ralenti : vitesse qui diminue</li></ul></li>' +
+      '<li><strong>Trajectoire</strong> : ligne des positions successives<ul><li>une droite : mouvement rectiligne</li><li>un cercle : mouvement circulaire</li><li>une autre courbe : mouvement curviligne</li></ul></li>' +
+      '<li><strong>Vitesse</strong> : v = d / t (en m/s ou km/h)<ul><li>constante : mouvement uniforme</li><li>qui augmente : mouvement accéléré</li><li>qui diminue : mouvement ralenti</li></ul></li>' +
       '<li><strong>Chronophotographie</strong> (Marey, années 1880)<ul><li>photos prises à intervalles de temps égaux</li><li>on suit le centre du corps ; écart grand = vitesse grande</li></ul></li>' +
       '</ul></li></ul>';
   }
@@ -102,14 +102,14 @@
     if (fini(3) || fini(4)) {
       var corps = '<p>Deux skieuses parties du même drapeau arrivent au même chalet, mais leurs traces sont différentes : elles n\'ont pas suivi la même trajectoire.</p>' + schemaTraj() + retenir(['d3']);
       if (fini(4)) {
-        corps += '<table class="tr-table tr-table-2"><thead><tr><th>Situation</th><th>Trajectoire</th></tr></thead><tbody>' +
+        corps += '<table class="tr-table tr-table-2"><thead><tr><th>Situation</th><th>Mouvement</th></tr></thead><tbody>' +
           SITUATIONS.map(function (s) { return '<tr><td>' + s[0] + '</td><td><strong>' + s[1] + '</strong></td></tr>'; }).join('') + '</tbody></table>' + retenir(['d4']);
       }
-      h += section(++n, 'La trajectoire', corps);
+      h += section(++n, 'La trajectoire donne son nom au mouvement', corps);
     }
     if (fini(5)) {
       h += section(++n, 'La vitesse',
-        '<p>Ama court à 10 m/s et Bilal à 9,8 m/s : même trajectoire (rectiligne), mais pas la même vitesse, donc pas le même mouvement.</p>' +
+        '<p>Ama court à 10 m/s et Bilal à 9,8 m/s : même forme de trajectoire (une droite), donc deux mouvements rectilignes, mais pas la même vitesse : ce n\'est pas le même mouvement.</p>' +
         '<p class="tr-calcul">Quand Ama arrive (10 s), Bilal a parcouru <strong>d = v × t = 9,8 × 10 = 98 m</strong> : il a 2 m de retard.</p>' + retenir(['d5']));
     }
     if (fini(6)) {
@@ -148,10 +148,10 @@
         schemaVit() +
         '<p>Mes chronophotographies du studio : la sprinteuse au départ a un mouvement <strong>accéléré</strong>, le cycliste en contre-la-montre un mouvement <strong>uniforme</strong>, le coureur après la ligne d\'arrivée un mouvement <strong>ralenti</strong>.</p>' +
         retenir(['d8']) +
-        '<table class="tr-table tr-table-2"><thead><tr><th>Mouvement</th><th>Nom complet</th></tr></thead><tbody>' +
+        '<table class="tr-table tr-table-2"><thead><tr><th>Situation</th><th>Nom complet du mouvement</th></tr></thead><tbody>' +
         DEFI.map(function (d, k) {
           var r = defi[ids[k]] || {};
-          return '<tr><td>' + d[0] + '</td><td><strong>' + (r.traj || d[1]) + ' ' + (r.vit || d[2]) + '</strong></td></tr>';
+          return '<tr><td>' + d[0] + '</td><td><strong>mouvement ' + (r.traj || d[1]) + ' ' + (r.vit || d[2]) + '</strong></td></tr>';
         }).join('') + '</tbody></table>' + retenir(['d9']));
     }
     if (etat.decouvertes.length) {

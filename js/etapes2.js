@@ -656,7 +656,7 @@
           var art = $('.defi[data-id="' + c.id + '"]', z);
           art.classList.toggle('ko', !ok); art.classList.toggle('reussi', ok);
         });
-        if (manque) { M.toast('Choisis une trajectoire et une vitesse pour chaque mouvement.'); return; }
+        if (manque) { M.toast('Choisis les deux mots du nom de chaque mouvement.'); return; }
         st.defiVerifs = (st.defiVerifs || 0) + 1;
         if (st.defiPremierOk == null) st.defiPremierOk = !faux;
         M.trace('E8-defi', 'verification', faux ? 'faux' : 'juste', { erreurs: faux });
@@ -677,13 +677,13 @@
   // carte mentale : nœud central, 4 branches, feuilles ; les liens se dessinent l'un après l'autre
   var B = [
     { t: 'Relatif', s: 'dépend de l\'observateur (référentiel)', x: 200, y: 110, f: [['Immobile pour l\'un,', 'en mouvement pour l\'autre', 165, 232]] },
-    { t: 'Trajectoire', s: 'ligne des positions successives', x: 800, y: 110, f: [['rectiligne', 'ligne droite', 655, 245, 'r'], ['circulaire', 'cercle', 790, 262, 'c'], ['curviligne', 'courbe quelconque', 920, 245, 'q']] },
-    { t: 'Vitesse', s: 'v = d / t (m/s, km/h)', x: 800, y: 470, f: [['uniforme', 'vitesse constante', 650, 605, 'u'], ['accéléré', 'vitesse qui augmente', 790, 628, 'a'], ['ralenti', 'vitesse qui diminue', 925, 605, 'l']] },
+    { t: 'Trajectoire', s: 'ligne des positions successives', x: 890, y: 110, f: [['droite', 'mouvement rectiligne', 752, 245, 'r'], ['cercle', 'mouvement circulaire', 890, 262, 'c'], ['autre courbe', 'mouvement curviligne', 1028, 245, 'q']] },
+    { t: 'Vitesse', s: 'v = d / t (m/s, km/h)', x: 890, y: 470, f: [['constante', 'mouvement uniforme', 752, 605, 'u'], ['qui augmente', 'mouvement accéléré', 890, 628, 'a'], ['qui diminue', 'mouvement ralenti', 1028, 605, 'l']] },
     { t: 'Chronophotographie', s: 'Marey, années 1880', x: 200, y: 470, f: [['Intervalles de temps égaux', 'disque à fente, fond noir', 125, 590], ['Suivre le centre du corps', 'écart grand = vitesse grande', 360, 625]] }
   ];
   var NS = 'http://www.w3.org/2000/svg';
-  var cx = 500, cy = 300;
-  var s = '<svg class="cm" viewBox="0 0 1000 660" role="img" aria-label="Carte mentale des découvertes sur le mouvement">';
+  var cx = 510, cy = 300;
+  var s = '<svg class="cm" viewBox="0 0 1100 660" role="img" aria-label="Carte mentale des découvertes sur le mouvement">';
   var k = 0;
   B.forEach(function (b) {
     s += '<path class="cm-lien" style="--k:' + (k++) + '" d="M' + cx + ' ' + cy + ' C' + ((cx + b.x) / 2) + ' ' + cy + ', ' + ((cx + b.x) / 2) + ' ' + b.y + ', ' + b.x + ' ' + b.y + '"/>';

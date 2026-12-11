@@ -1,4 +1,4 @@
-// Accueil et étapes 1 à 5 : mouvement, référentiel, trajectoire, tri des trajectoires, vitesse.
+// Accueil et étapes 1 à 5 : mouvement, référentiel, trajectoire, tri des mouvements, vitesse.
 (function () {
   'use strict';
   var M = window.MVT, D = window.DESSINS, $ = M.$, $$ = M.$$;
@@ -615,7 +615,7 @@
       ], function () { $('#e3-types').hidden = false; trio(); M.defiler($('#e3-types')); });
     }
 
-    // --- les trois familles de trajectoires
+    // --- les trois familles de mouvements selon la forme de la trajectoire
     var trioLance = false;
     function trio() {
       if (trioLance) return;
@@ -666,7 +666,7 @@
           var cyc = total % (dur[k] + 1.2);
           dessinsMini[k](Math.min(1, cyc / dur[k]));
         }, tm.canvas);
-        if (st.trio[fig.dataset.bon]) { fig.classList.add('ok'); $('.mini-nom', fig).textContent = fig.dataset.bon; }
+        if (st.trio[fig.dataset.bon]) { fig.classList.add('ok'); $('.mini-nom', fig).textContent = 'mouvement ' + fig.dataset.bon; }
       });
       var choisie = null;
       $('#e3-etiquettes').addEventListener('click', function (e) {
@@ -688,11 +688,11 @@
           var ret = $('#e3-retour');
           if (juste) {
             q.ok = true; st.trio[choisie] = true;
-            fig.classList.add('ok'); $('.mini-nom', fig).textContent = choisie;
+            fig.classList.add('ok'); $('.mini-nom', fig).textContent = 'mouvement ' + choisie;
             var et = $('#e3-etiquettes [data-nom="' + choisie + '"]'); et.disabled = true; et.classList.remove('active');
             choisie = null;
             ret.className = 'retour ok apparait';
-            ret.innerHTML = { rectiligne: 'Rectiligne : la trajectoire est une <strong>ligne droite</strong>.', circulaire: 'Circulaire : la trajectoire est un <strong>cercle</strong> (ou un morceau de cercle).', curviligne: 'Curviligne : la trajectoire est une <strong>courbe</strong> qui n\'est pas un cercle.' }[fig.dataset.bon];
+            ret.innerHTML = { rectiligne: 'La trajectoire est une <strong>droite</strong> : le mouvement est <strong>rectiligne</strong>.', circulaire: 'La trajectoire est un <strong>cercle</strong> (ou un morceau de cercle) : le mouvement est <strong>circulaire</strong>.', curviligne: 'La trajectoire est une <strong>courbe</strong> qui n\'est pas un cercle : le mouvement est <strong>curviligne</strong>.' }[fig.dataset.bon];
           } else {
             fig.classList.remove('secoue'); void fig.offsetWidth; fig.classList.add('secoue');
             ret.className = 'retour ko apparait';
@@ -711,7 +711,7 @@
     if (st.lance) { dessiner(null); poser(); } // en dernier : trio() doit être défini
   };
 
-  // ==================================================================== ÉTAPE 4 : tri des trajectoires
+  // ==================================================================== ÉTAPE 4 : tri des mouvements (rectiligne, circulaire, curviligne)
   M.INIT[4] = function () {
     var st = M.etape(4);
     st.rep = st.rep || {};
@@ -720,34 +720,34 @@
     var S = [
       { id: 'fleche', titre: 'La flèche d\'un tir à l\'arc', fond: 'ciel', bon: 'rectiligne',
         p: function (u) { return { x: 20 + 245 * u, y: 92 + 6 * u * u }; }, objet: 'fleche',
-        expl: 'La flèche va si vite que, sur la distance de la cible, sa trajectoire est pratiquement une ligne droite.' },
+        expl: 'La flèche va si vite que, sur la distance de la cible, sa trajectoire est pratiquement une droite : mouvement rectiligne.' },
       { id: 'saut', titre: 'Le saut d\'un skieur', fond: 'neige', bon: 'curviligne',
         p: function (u) { var x = 30 + 230 * u; return { x: x, y: 70 - 150 * u + 210 * u * u }; }, objet: 'point',
-        expl: 'Le skieur décrit une arche (une parabole) : c\'est une courbe, mais pas un cercle. Trajectoire curviligne.' },
+        expl: 'La trajectoire est une arche (une parabole) : c\'est une courbe, mais pas un cercle. Mouvement curviligne.' },
       { id: 'rugby', titre: 'Le ballon lors d\'une chandelle au rugby', fond: 'herbe', bon: 'curviligne',
         p: function (u) { return { x: 30 + 220 * u, y: 150 - 4 * 120 * u * (1 - u) }; }, objet: 'ovale',
-        expl: 'Le ballon monte puis redescend en arche : trajectoire curviligne.' },
+        expl: 'Le ballon monte puis redescend, sa trajectoire est une arche : mouvement curviligne.' },
       { id: 'marteau', titre: 'La tête du marteau, avant le lâcher, par rapport au sol', fond: 'cercle', bon: 'circulaire',
         p: function (u) { var a = u * TAU * 2 - Math.PI / 2; return { x: 140 + 62 * Math.cos(a), y: 92 + 62 * Math.sin(a) }; }, objet: 'boule',
-        expl: 'Tant que l\'athlète tourne, la tête du marteau reste à la même distance de lui : trajectoire circulaire.' },
+        expl: 'Tant que l\'athlète tourne, la tête du marteau reste à la même distance de lui. Sa trajectoire est un cercle : mouvement circulaire.' },
       { id: 'nageuse', titre: 'Une nageuse, par rapport au bord du bassin', fond: 'piscine', bon: 'rectiligne',
         p: function (u) { return { x: 22 + 236 * u, y: 96 }; }, objet: 'nageuse',
-        expl: 'La nageuse suit sa ligne d\'eau : trajectoire rectiligne.' },
+        expl: 'La nageuse suit sa ligne d\'eau, sa trajectoire est une droite : mouvement rectiligne.' },
       { id: 'foot', titre: 'Un footballeur pendant un match', fond: 'terrain', bon: 'curviligne',
         p: function (u) { return { x: 30 + 215 * u + 14 * Math.sin(u * 5), y: 100 + 45 * Math.sin(u * 3.6 + 0.4) - 16 * Math.sin(u * 7 + 1) }; }, objet: 'point',
-        expl: 'Il change sans arrêt de direction : sa trajectoire est une courbe quelconque, curviligne.' },
+        expl: 'Il change sans arrêt de direction : sa trajectoire est une courbe quelconque. Mouvement curviligne.' },
       { id: 'velo', titre: 'Des cyclistes sur une route droite', fond: 'route', bon: 'rectiligne',
         p: function (u) { return { x: 22 + 236 * u, y: 120 }; }, objet: 'velo',
-        expl: 'La route est droite : trajectoire rectiligne.' },
+        expl: 'La route est droite, la trajectoire est une droite : mouvement rectiligne.' },
       { id: 'panier', titre: 'Le ballon lors d\'un tir au panier', fond: 'salle', bon: 'curviligne',
         p: function (u) { return { x: 40 + 200 * u, y: 120 - 4 * 85 * u * (1 - u) - 50 * u }; }, objet: 'basket',
-        expl: 'Le ballon décrit une arche jusqu\'au panier. Ce n\'est pas un morceau de cercle : trajectoire curviligne.' },
+        expl: 'La trajectoire du ballon est une arche, pas un morceau de cercle : mouvement curviligne.' },
       { id: 'sprint', titre: 'Un coureur du 100 m', fond: 'piste', bon: 'rectiligne',
         p: function (u) { return { x: 22 + 236 * u, y: 110 }; }, objet: 'point',
-        expl: 'Le 100 m se court en ligne droite, dans son couloir : trajectoire rectiligne.' },
+        expl: 'Le 100 m se court en ligne droite, dans son couloir. La trajectoire est une droite : mouvement rectiligne.' },
       { id: 'roue', titre: 'Une nacelle de grande roue, par rapport au sol', fond: 'roue', bon: 'circulaire',
         p: function (u) { var a = u * TAU - Math.PI / 2; return { x: 140 + 66 * Math.cos(a), y: 98 + 66 * Math.sin(a) }; }, objet: 'nacelle',
-        expl: 'La nacelle tourne autour de l\'axe de la roue, toujours à la même distance : trajectoire circulaire.' }
+        expl: 'La nacelle tourne autour de l\'axe de la roue, toujours à la même distance. Sa trajectoire est un cercle : mouvement circulaire.' }
     ];
     void g;
     var FONDS = {
@@ -781,7 +781,7 @@
     grille.innerHTML = ordre.map(function (id, k) {
       var s = S.filter(function (x) { return x.id === id; })[0];
       return '<article class="carte-traj" data-id="' + id + '"><canvas aria-label="' + M.esc(s.titre) + '"></canvas><h3>' + (k + 1) + '. ' + s.titre + '</h3>' +
-        '<div class="seg seg3">' + ['rectiligne', 'circulaire', 'curviligne'].map(function (n) { return '<button type="button" data-v="' + n + '">' + n + '</button>'; }).join('') + '</div><p class="expl"></p></article>';
+        '<p class="defi-nom">Mouvement</p><div class="seg seg3">' + ['rectiligne', 'circulaire', 'curviligne'].map(function (n) { return '<button type="button" data-v="' + n + '">' + n + '</button>'; }).join('') + '</div><p class="expl"></p></article>';
     }).join('');
     $$('.carte-traj', grille).forEach(function (carte) {
       var s = S.filter(function (x) { return x.id === carte.dataset.id; })[0];
@@ -887,16 +887,16 @@
       if (z.childNodes.length) return;
       M.enchainer(z, 5, [
         {
-          id: 'traj', q: 'Ama et Bilal ont-ils la même trajectoire&nbsp;?',
-          opts: [['oui', 'Oui, tous les deux une trajectoire rectiligne'], ['non', 'Non, leurs trajectoires sont différentes']], bonne: 'oui', melanger: false,
-          ok: 'Oui : chacun court tout droit dans son couloir. Même forme de trajectoire, rectiligne.',
+          id: 'traj', q: 'Ama et Bilal ont-ils la même forme de trajectoire&nbsp;?',
+          opts: [['oui', 'Oui, une droite pour tous les deux'], ['non', 'Non, leurs trajectoires sont différentes']], bonne: 'oui', melanger: false,
+          ok: 'Oui : chacun court tout droit dans son couloir. Les deux trajectoires sont des droites, les deux mouvements sont rectilignes.',
           ko: { non: 'Regarde la forme du chemin de chacun : ligne droite, cercle ou courbe&nbsp;?' }
         },
         {
           id: 'diff', q: 'Pourtant leurs mouvements sont différents. Qu\'est-ce qui les différencie&nbsp;?',
           opts: [['vit', 'Leur vitesse'], ['traj', 'Leur trajectoire'], ['obs', 'L\'observateur']], bonne: 'vit',
           ok: 'Oui : Ama va <strong>plus vite</strong>. Deux mouvements peuvent avoir la même trajectoire et des vitesses différentes.',
-          ko: { traj: 'Nous venons de voir que leurs trajectoires sont identiques.', obs: 'Nous les regardons tous les deux depuis la tribune : même observateur.' }
+          ko: { traj: 'Nous venons de voir que leurs trajectoires ont la même forme.', obs: 'Nous les regardons tous les deux depuis la tribune : même observateur.' }
         },
         {
           id: 'sens', q: 'Que signifie «&nbsp;Bilal court à 9,8 m/s&nbsp;»&nbsp;?',

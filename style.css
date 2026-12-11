@@ -406,3 +406,5 @@ textarea[readonly] { background: var(--papier-2); }
   .cm-lien { stroke-dashoffset: 0; }
 }
 
+
+.carte-traj .defi-nom { padding: 0 .8rem .35rem; }
