@@ -30,11 +30,6 @@
       }
     };
     var prochaine = 0.2;
-    if (M.reduit) {
-      for (var k = 0; k < 9; k++) { var d0 = x0 + v * (0.2 + k * 0.25); fantomes.push({ x: d0 * m, ph: d0 / D.LONG_CYCLE(0.8), b: { x: d0 * m, y: sol - 60 } }); }
-      t.dessiner(null);
-      return;
-    }
     M.boucle(function (dt, total) {
       var cycle = total % (tmax + 1.6);
       if (cycle < dt * 1.5) { fantomes = []; prochaine = 0.2; }
@@ -661,8 +656,7 @@
         ];
         var dur = [2.2, 2.6, 1.6];
         tm.dessiner = function () { dessinsMini[k](1); };
-        if (M.reduit) dessinsMini[k](1);
-        else M.boucle(function (dt, total) {
+        M.boucle(function (dt, total) {
           var cyc = total % (dur[k] + 1.2);
           dessinsMini[k](Math.min(1, cyc / dur[k]));
         }, tm.canvas);
@@ -797,8 +791,7 @@
         objet(c, s.objet, s.p(u), s.p(Math.max(0, u - 0.01)));
       }
       tm.dessiner = function () { dessin(1); };
-      if (M.reduit) dessin(1);
-      else M.boucle(function (dt, total) { dessin(Math.min(1, (total % (duree + 1.3)) / duree)); }, tm.canvas);
+      M.boucle(function (dt, total) { dessin(Math.min(1, (total % (duree + 1.3)) / duree)); }, tm.canvas);
       var r = st.rep[s.id];
       function montrer() {
         carte.classList.add('reussi');

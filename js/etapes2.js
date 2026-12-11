@@ -219,8 +219,7 @@
         return info;
       }
       var duree = (W / m + 0.8) / V;
-      if (M.reduit) { for (var q = 0; q < duree; q += 0.1) { var i0 = dessiner(q); marques.push({ b: i0.bassin, p: i0.pied }); } dessiner(duree - 0.3); }
-      else M.boucle(function (dt, total) {
+      M.boucle(function (dt, total) {
         var tps = total % (duree + 1);
         if (tps < prochaine - 0.5) { marques = []; prochaine = 0; }
         if (tps >= prochaine && tps < duree) {

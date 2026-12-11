@@ -468,12 +468,8 @@ textarea[readonly] { background: var(--papier-2); }
   .num { width: 3.2rem; height: 3.2rem; font-size: 2.4rem; }
   .tab-ligne { flex-direction: column; align-items: flex-start; }
 }
-/* Animations coupées seulement si l'élève le demande (bouton « Animations », js/base.js) :
-   on ne suit plus prefers-reduced-motion, souvent forcé sur les PC des établissements. */
-.sans-anim *, .sans-anim *::before, .sans-anim *::after { animation: none !important; transition: none !important; }
-.btn-anim svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.btn-anim[aria-pressed="false"] { opacity: .75; }
-@media (max-width: 860px) { .btn-anim span { display: none; } }
+/* Pas de règle prefers-reduced-motion : les animations font partie de l'activité et ce réglage
+   est souvent forcé sur les PC des établissements. */
 
 
 .carte-traj .defi-nom { padding: 0 .8rem .35rem; }
