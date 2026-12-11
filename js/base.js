@@ -242,6 +242,7 @@
         r.ok = true;
         sauver();
         montrerOk(true);
+        derniereReussie = { bloc: bloc, quand: Date.now() };
         if (fini) setTimeout(fini, RAPIDE ? 0 : 500);
       } else {
         b.classList.add('ko'); b.disabled = true;
@@ -264,11 +265,23 @@
     }
     suivante();
   }
+  // Descend vers el. Si l'élève vient de répondre à une question, la page s'arrête avant que cette
+  // question et son explication ne passent sous l'en-tête : il doit pouvoir les lire.
+  var derniereReussie = null; // { bloc, quand }
   function defiler(el) {
     if (!el || RAPIDE) return;
+    var garde = derniereReussie && Date.now() - derniereReussie.quand < 3000 ? derniereReussie.bloc : null;
     setTimeout(function () {
       var r = el.getBoundingClientRect();
-      if (r.top < 80 || r.bottom > window.innerHeight - 20) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var haut = $('.barre').getBoundingClientRect().height + 20, bas = window.innerHeight - 20;
+      var delta = r.top < haut ? r.top - haut : Math.max(0, Math.min(r.bottom - bas, r.top - haut));
+      if (garde && garde !== el) {
+        var g = garde.getBoundingClientRect();
+        // question plus haute que l'écran : on garde au moins l'explication
+        if (g.height > bas - haut) g = $('.retour', garde).getBoundingClientRect();
+        delta = Math.min(delta, g.top - haut);
+      }
+      if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: 'smooth' });
     }, 120);
   }
 
