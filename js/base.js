@@ -331,7 +331,28 @@
     requestAnimationFrame(pas);
     return { stop: function () { actif = false; if (io) io.disconnect(); } };
   }
-  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Animations : actives par défaut, même si l'ordinateur demande de « réduire les animations ».
+  // Sur les PC des établissements, ce réglage Windows est souvent coupé par l'administrateur
+  // (ou par la session à distance) : Chrome signale alors prefers-reduced-motion et tout se figeait,
+  // alors que les animations font partie de l'activité. L'élève choisit avec le bouton de la barre.
+  var CLE_ANIM = CLE + '-animations';
+  var reduit = false;
+  try { reduit = localStorage.getItem(CLE_ANIM) === 'non'; } catch (e) { /* rien */ }
+  document.documentElement.classList.toggle('sans-anim', reduit);
+  (function () {
+    var b = $('#btn-anim');
+    if (!b) return;
+    function maj() {
+      b.setAttribute('aria-pressed', String(!reduit));
+      b.title = reduit ? 'Les animations sont arrêtées : clique pour les remettre' : 'Clique pour arrêter les animations';
+      $('span', b).textContent = reduit ? 'Animations : non' : 'Animations : oui';
+    }
+    maj();
+    b.addEventListener('click', function () {
+      try { localStorage.setItem(CLE_ANIM, reduit ? 'oui' : 'non'); } catch (e) { /* rien */ }
+      location.reload(); // les toiles choisissent animé / figé au démarrage ; le travail est conservé
+    });
+  })();
 
   // ------------------------------------------------------------------ étapes et navigation
   var initialisees = {};
