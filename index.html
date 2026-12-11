@@ -235,13 +235,13 @@
 
     <!-- =============================================================== ÉTAPE 9 -->
     <section class="etape recap" id="e9" data-n="9" hidden>
-      <header class="etape-tete"><span class="num">9</span><div><p class="surtitre">Étape 9</p><h2>Ce que j'ai découvert</h2></div></header>
-      <p class="consigne imprime-cache">Voici toutes tes découvertes réunies. Relis-les à voix basse, puis cache la carte et essaie de la redire de mémoire.</p>
+      <header class="etape-tete"><span class="num">9</span><div><p class="surtitre">Étape 9</p><h2>Ma carte mentale</h2></div></header>
+      <p class="consigne imprime-cache">Construis la carte mentale de tout ce que tu as découvert. Pose les <strong>contenants</strong> sur le plan de travail, relie-les avec des <strong>traits</strong> et range les <strong>libellés</strong> dedans&nbsp;: le sujet au centre, quatre grandes idées autour, les détails au bout.</p>
       <p class="imprime-seul" id="e9-entete"></p>
-      <div class="carte-mentale" id="e9-carte"></div>
+      <div id="e9-carte"><div id="e9-atelier"></div></div>
       <div class="avant-apres" id="e9-avant"></div>
       <div class="rangee imprime-cache">
-        <button class="btn" id="e9-cacher" type="button">Cacher la carte pour réviser</button>
+        <button class="btn" id="e9-cacher" type="button" hidden>Cacher la correction pour réviser</button>
         <button class="btn btn-plein" id="e9-pdf" type="button">Ma trace écrite (PDF)</button>
         <button class="btn" id="e9-pdf16" type="button">Trace écrite en police 16 (PDF)</button>
         <button class="btn" id="e9-sauver" type="button">Télécharger ma sauvegarde</button>
@@ -268,6 +268,7 @@
   <script src="js/dessins.js"></script>
   <script src="js/etapes1.js"></script>
   <script src="js/etapes2.js"></script>
+  <script src="js/carte.js"></script>
   <script src="js/trace.js"></script>
 </body>
 </html>

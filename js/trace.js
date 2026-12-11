@@ -154,8 +154,13 @@
           return '<tr><td>' + d[0] + '</td><td><strong>mouvement ' + (r.traj || d[1]) + ' ' + (r.vit || d[2]) + '</strong></td></tr>';
         }).join('') + '</tbody></table>' + retenir(['d9']));
     }
-    if (etat.decouvertes.length) {
-      h += section(++n, 'Ma carte mentale', adapte ? carteEnListe() : '<div class="tr-carte">' + M.carteMentale() + '</div>');
+    // La carte de l'élève ; la correction seulement s'il l'a réussie ou demandée (pas de réponse avant).
+    var carte = M.carteEleve();
+    if (carte) {
+      var boite = function (c) { return '<div class="tr-carte">' + c + '</div>'; };
+      h += section(++n, 'Ma carte mentale',
+        (adapte && carte.corrigee ? carteEnListe() : boite(carte.html)) +
+        (carte.juste || !carte.corrigee || adapte ? '' : '<div class="tr-garde"><p><strong>La correction :</strong></p>' + boite(M.carteCorrigee()) + '</div>'));
     }
     h += '<footer class="tr-pied">En mouvement ! · activité 7 · trace écrite de ' + esc(etat.eleve.prenom || '') + ' (' + esc(etat.eleve.classe || '') + ')' + (adapte ? ' · version police 16' : '') + '</footer>';
     var z = $('#trace-ecrite');

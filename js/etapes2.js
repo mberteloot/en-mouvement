@@ -672,68 +672,33 @@
   };
 
   // ==================================================================== ÉTAPE 9 : rappel des découvertes
-  // Carte mentale des découvertes (aussi utilisée dans la trace écrite PDF)
-  M.carteMentale = function () {
-  // carte mentale : nœud central, 4 branches, feuilles ; les liens se dessinent l'un après l'autre
-  var B = [
-    { t: 'Relatif', s: 'dépend de l\'observateur (référentiel)', x: 200, y: 110, f: [['Immobile pour l\'un,', 'en mouvement pour l\'autre', 165, 232]] },
-    { t: 'Trajectoire', s: 'ligne des positions successives', x: 890, y: 110, f: [['droite', 'mouvement rectiligne', 752, 245, 'r'], ['cercle', 'mouvement circulaire', 890, 262, 'c'], ['autre courbe', 'mouvement curviligne', 1028, 245, 'q']] },
-    { t: 'Vitesse', s: 'v = d / t (m/s, km/h)', x: 890, y: 470, f: [['constante', 'mouvement uniforme', 752, 605, 'u'], ['qui augmente', 'mouvement accéléré', 890, 628, 'a'], ['qui diminue', 'mouvement ralenti', 1028, 605, 'l']] },
-    { t: 'Chronophotographie', s: 'Marey, années 1880', x: 200, y: 470, f: [['Intervalles de temps égaux', 'disque à fente, fond noir', 125, 590], ['Suivre le centre du corps', 'écart grand = vitesse grande', 360, 625]] }
-  ];
-  var NS = 'http://www.w3.org/2000/svg';
-  var cx = 510, cy = 300;
-  var s = '<svg class="cm" viewBox="0 0 1100 660" role="img" aria-label="Carte mentale des découvertes sur le mouvement">';
-  var k = 0;
-  B.forEach(function (b) {
-    s += '<path class="cm-lien" style="--k:' + (k++) + '" d="M' + cx + ' ' + cy + ' C' + ((cx + b.x) / 2) + ' ' + cy + ', ' + ((cx + b.x) / 2) + ' ' + b.y + ', ' + b.x + ' ' + b.y + '"/>';
-    b.f.forEach(function (f) {
-      s += '<path class="cm-lien fin" style="--k:' + (k++) + '" d="M' + b.x + ' ' + b.y + ' Q' + b.x + ' ' + (f[3] - 50) + ', ' + f[2] + ' ' + (f[3] - (f[4] ? 52 : 22)) + '"/>';
-    });
-  });
-  s += '<g class="cm-centre"><ellipse cx="' + cx + '" cy="' + cy + '" rx="150" ry="62"/><text x="' + cx + '" y="' + (cy - 4) + '">Le mouvement</text><text class="petit" x="' + cx + '" y="' + (cy + 20) + '">changement de position au cours du temps</text></g>';
-  k = 0;
-  B.forEach(function (b, i) {
-    s += '<g class="cm-branche b' + i + '" style="--k:' + i + '"><rect x="' + (b.x - 118) + '" y="' + (b.y - 34) + '" width="236" height="64" rx="14"/><text x="' + b.x + '" y="' + (b.y - 6) + '">' + b.t + '</text><text class="petit" x="' + b.x + '" y="' + (b.y + 16) + '">' + M.esc(b.s) + '</text></g>';
-    b.f.forEach(function (f, j) {
-      var ico = '';
-      var fx = f[2], fy = f[3];
-      if (f[4] === 'r') ico = '<path class="cm-ico" d="M' + (fx - 26) + ' ' + (fy - 30) + ' h52"/>';
-      if (f[4] === 'c') ico = '<circle class="cm-ico" cx="' + fx + '" cy="' + (fy - 34) + '" r="10"/>';
-      if (f[4] === 'q') ico = '<path class="cm-ico" d="M' + (fx - 26) + ' ' + (fy - 26) + ' c12 -18, 22 14, 52 -8"/>';
-      if (f[4] === 'u' || f[4] === 'a' || f[4] === 'l') {
-        var xs = { u: [0, 12, 24, 36, 48], a: [0, 7, 16, 29, 48], l: [0, 19, 32, 41, 48] }[f[4]];
-        ico = xs.map(function (dx) { return '<circle class="cm-pt" cx="' + (fx - 24 + dx) + '" cy="' + (fy - 32) + '" r="3.2"/>'; }).join('');
-      }
-      s += '<g class="cm-feuille" tabindex="0" style="--k:' + (i * 3 + j) + '">' + ico + '<text x="' + fx + '" y="' + (fy - 2) + '">' + M.esc(f[0]) + '</text><text class="petit" x="' + fx + '" y="' + (fy + 16) + '">' + M.esc(f[1]) + '</text></g>';
-    });
-  });
-  s += '</svg>';
-  void NS;
-    return s;
-  };
-
+  // L'élève construit sa carte mentale (js/carte.js) ; les rappels n'apparaissent qu'ensuite.
   M.INIT[9] = function () {
     var etat = M.etat(), st = M.etape(9);
     $('#e9-entete').textContent = 'En mouvement ! · ' + etat.eleve.prenom + ' · ' + etat.eleve.classe + ' · ' + new Date().toLocaleDateString('fr-FR');
-    $('#e9-carte').innerHTML = M.carteMentale();
     var def = (M.etape(1).definition || '').trim();
     $('#e9-avant').innerHTML = (def ? '<div class="avant"><p class="surtitre">Au début, tu as écrit</p><blockquote>' + M.esc(def) + '</blockquote></div>' : '') +
       '<div class="apres"><p class="surtitre">Ce que tu sais maintenant</p><div class="liste-dec">' +
       M.ORDRE_DEC.filter(function (id) { return etat.decouvertes.indexOf(id) >= 0; }).map(M.carteDecouverte).join('') + '</div></div>';
     $('#e9-cacher').addEventListener('click', function () {
-      var c = $('#e9-carte');
-      var cache = c.classList.toggle('revision');
-      this.textContent = cache ? 'Montrer toute la carte' : 'Cacher la carte pour réviser';
+      var cache = $('#e9-carte').classList.toggle('revision');
+      M.$$('#e9-carte .cx-correction .cx-n').forEach(function (n) { n.classList.remove('vue'); });
+      this.textContent = cache ? 'Montrer toute la correction' : 'Cacher la correction pour réviser';
       M.trace('E9-carte', cache ? 'revision_debut' : 'revision_fin');
+      if (cache) M.toast('Clique sur un contenant flou pour le découvrir.');
     });
     $('#e9-carte').addEventListener('click', function (e) {
-      var f = e.target.closest('.cm-feuille');
+      var f = e.target.closest('.cx-correction .cx-n');
       if (f && $('#e9-carte').classList.contains('revision')) f.classList.toggle('vue');
     });
     $('#e9-pdf').addEventListener('click', function () { M.traceEcrite(false); });
     $('#e9-pdf16').addEventListener('click', function () { M.traceEcrite(true); });
     $('#e9-sauver').addEventListener('click', M.telecharger);
-    if (!st.fini) { M.trace('E9', 'rappel_vu'); M.terminer(9); M.toast('Activité terminée. Télécharge ta sauvegarde et range-la dans ton Drive.'); }
+    $('#e9-avant').hidden = true;
+    M.atelierCarte($('#e9-atelier'), function () { // carte juste ou correction demandée
+      $('#e9-avant').hidden = false;
+      $('#e9-cacher').hidden = !st.carte.correction;
+      if (!st.fini) { M.terminer(9); M.toast('Activité terminée. Télécharge ta sauvegarde et range-la dans ton Drive.'); }
+    });
   };
 })();

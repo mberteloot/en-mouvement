@@ -57,9 +57,7 @@
   .tr-graphe { width: 140mm; height: auto; display: block; font-family: Lexend, sans-serif; }
 
   .tr-carte { break-inside: avoid; border: 1px solid #d6cfc2; border-radius: 8px; padding: 2mm; }
-  .tr-carte .cm { width: 100%; height: auto; }
-  .tr-carte .cm-lien { stroke-dashoffset: 0 !important; }
-  .tr-carte .cm-branche, .tr-carte .cm-feuille { opacity: 1 !important; filter: none !important; }
+  .tr-carte .cx-plan { min-width: 0; }
   .tr-pied { margin-top: 1.2em; padding-top: .4em; border-top: 1px solid #b9b2a4; font-size: 8.5pt; color: #6a6f7c; }
 
   /* ---------------------------------------------------------- version adaptée : police 16 */
