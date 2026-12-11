@@ -1,0 +1,46 @@
+/* Page d'exercices d'application (exercices.html) : complète style.css. */
+.niveaux-nav { display: flex; gap: .4rem; list-style: none; margin: 0 auto; padding: 0; flex-wrap: wrap; }
+.niveaux-nav a { display: block; padding: .35rem .8rem; border-radius: 99px; border: 1.5px solid var(--trait); background: #fff; color: var(--encre); text-decoration: none; font-size: .88rem; font-weight: 500; }
+.niveaux-nav a:hover { border-color: var(--encre); }
+.niveaux-nav a.fait { background: var(--ok-fond); border-color: var(--ok); }
+
+.etoiles { color: var(--tartan); letter-spacing: .08em; }
+.programme { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .55rem; }
+.programme li { padding: .7rem 1rem; border-radius: var(--r); background: var(--papier-2); }
+.programme a { color: var(--encre); }
+
+.q-num { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-right: .5rem; border-radius: 50%; background: var(--plaque); color: var(--papier); font-size: .85rem; font-weight: 600; vertical-align: 1px; }
+.question.reussie { outline: 2px solid var(--ok); }
+.saisie .unite { font-weight: 500; }
+
+/* exercice 2 : cartes de chronophotographies */
+.cartes-chrono { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.carte-chrono { background: #fff; border: 2px solid var(--trait); border-radius: var(--r); padding: .8rem; display: flex; flex-direction: column; gap: .55rem; transition: border-color .25s; }
+.carte-chrono h3 { font-family: Lexend, sans-serif; font-size: 1rem; font-weight: 600; }
+.carte-chrono canvas { border-radius: 10px; }
+.carte-chrono .info { margin: 0; font-size: .82rem; color: var(--encre-2); }
+.carte-chrono .etiq { margin: .2rem 0 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--encre-2); }
+.carte-chrono .seg { width: 100%; }
+.carte-chrono .seg button { padding: .45rem .3rem; font-size: .85rem; }
+.carte-chrono .retour { font-size: .9rem; }
+.carte-chrono.reussi { border-color: var(--ok); }
+.carte-chrono.reussi .seg button.choisi { background: var(--ok); }
+.carte-chrono.ko { border-color: var(--ko); }
+
+.legende { font-size: .84rem; color: var(--encre-2); padding-top: .4rem; }
+
+/* bilan */
+.bilan-lignes { display: grid; gap: .6rem; margin: .5rem 0 1rem; }
+.bilan-ligne { display: grid; grid-template-columns: 11rem 1fr 4.5rem; align-items: center; gap: .8rem; }
+.bilan-barre { height: 14px; border-radius: 99px; background: var(--papier-2); overflow: hidden; }
+.bilan-barre span { display: block; height: 100%; background: var(--tartan); border-radius: 99px; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+.bilan-ligne b { text-align: right; font-variant-numeric: tabular-nums; }
+.bilan-message { padding: .8rem 1rem; border-radius: var(--r); background: var(--papier-2); border-left: 5px solid var(--tartan); }
+
+@media (max-width: 860px) {
+  .niveaux-nav { order: 3; flex-basis: 100%; justify-content: center; }
+  .barre-droite { display: none; } /* le logo ramène au mini-site */
+  .cartes-chrono { grid-template-columns: 1fr; }
+  .bilan-ligne { grid-template-columns: 1fr 4rem; }
+  .bilan-ligne .bilan-barre { grid-column: 1 / -1; grid-row: 2; }
+}
